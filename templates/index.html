@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+{% block title %}{{ business_name }} — Fresh MCA Leads Every Week{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero-section py-5">
+  <div class="container text-center py-5">
+    <span class="badge bg-warning text-dark px-3 py-2 mb-4 fs-6">
+      <i class="fas fa-fire me-1"></i> New leads delivered every Monday
+    </span>
+    <h1 class="display-4 fw-bold mb-4">
+      Stop Hunting for MCA Leads.<br>
+      <span class="text-primary">Let Us Find Them For You.</span>
+    </h1>
+    <p class="lead text-muted mb-5 mx-auto" style="max-width:620px">
+      Get a weekly batch of pre-qualified businesses actively looking for funding —
+      scored, ranked, and delivered straight to your inbox every Monday morning.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="/checkout/starter" class="btn btn-primary btn-lg px-5 py-3">
+        <i class="fas fa-rocket me-2"></i>Get 50 Leads/Week — $97/mo
+      </a>
+      <a href="/pricing" class="btn btn-outline-primary btn-lg px-5 py-3">
+        View All Plans
+      </a>
+    </div>
+    <p class="text-muted mt-3 small">
+      <i class="fas fa-check-circle text-success me-1"></i>Cancel anytime &nbsp;·&nbsp;
+      <i class="fas fa-check-circle text-success me-1"></i>No setup fees &nbsp;·&nbsp;
+      <i class="fas fa-check-circle text-success me-1"></i>Leads start next Monday
+    </p>
+  </div>
+</section>
+
+<!-- Stats bar -->
+<div class="stats-bar bg-primary text-white py-4">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3">
+        <div class="h3 fw-bold mb-0">500+</div>
+        <div class="small opacity-75">Leads scraped per week</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="h3 fw-bold mb-0">30+</div>
+        <div class="small opacity-75">MCA-friendly industries</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="h3 fw-bold mb-0">3</div>
+        <div class="small opacity-75">Data sources combined</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="h3 fw-bold mb-0">100%</div>
+        <div class="small opacity-75">Legally compliant data</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How it works -->
+<section class="py-5 bg-white">
+  <div class="container py-4">
+    <h2 class="text-center fw-bold mb-2">How It Works</h2>
+    <p class="text-center text-muted mb-5">Three steps. Zero effort on your part.</p>
+    <div class="row g-4">
+      <div class="col-md-4 text-center">
+        <div class="step-circle mx-auto mb-3">1</div>
+        <h5 class="fw-bold">We Scan the Web</h5>
+        <p class="text-muted">Every week our system scrapes Yellow Pages, Yelp, and business
+        forums to surface thousands of active businesses.</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="step-circle mx-auto mb-3">2</div>
+        <h5 class="fw-bold">AI Scores &amp; Ranks</h5>
+        <p class="text-muted">Our scoring engine rates each business on fundability and funding
+        intent — so you instantly know who to call first.</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="step-circle mx-auto mb-3">3</div>
+        <h5 class="fw-bold">Leads Hit Your Inbox</h5>
+        <p class="text-muted">Every Monday morning, a fresh CSV lands in your inbox — ready to
+        import into any CRM. No manual work required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sample data table -->
+<section class="py-5 bg-light">
+  <div class="container py-4">
+    <h2 class="text-center fw-bold mb-2">Sample Lead Data</h2>
+    <p class="text-center text-muted mb-5">This is what lands in your inbox every week</p>
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-hover bg-white mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Tier</th><th>Score</th><th>Business</th>
+            <th>Phone</th><th>Location</th><th>Industry</th><th>Intent Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge bg-danger fs-6">A</span></td>
+            <td><strong>92</strong></td>
+            <td>Mike's Auto Repair</td>
+            <td>(555) 234-5678</td>
+            <td>Atlanta, GA</td>
+            <td>Auto Repair</td>
+            <td><span class="text-success"><i class="fas fa-check me-1"></i>"need working capital now"</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-danger fs-6">A</span></td>
+            <td><strong>87</strong></td>
+            <td>Sunrise Diner</td>
+            <td>(555) 345-6789</td>
+            <td>Chicago, IL</td>
+            <td>Restaurant</td>
+            <td><span class="text-success"><i class="fas fa-check me-1"></i>"looking for business loan"</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-danger fs-6">A</span></td>
+            <td><strong>81</strong></td>
+            <td>Rivera Plumbing Co.</td>
+            <td>(555) 456-7890</td>
+            <td>Houston, TX</td>
+            <td>Plumbing</td>
+            <td><span class="text-success"><i class="fas fa-check me-1"></i>"merchant cash advance"</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-warning text-dark fs-6">B</span></td>
+            <td><strong>68</strong></td>
+            <td>Crown Dental Group</td>
+            <td>(555) 567-8901</td>
+            <td>Dallas, TX</td>
+            <td>Dental</td>
+            <td><span class="text-muted">—</span></td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-warning text-dark fs-6">B</span></td>
+            <td><strong>61</strong></td>
+            <td>West End Salon &amp; Spa</td>
+            <td>(555) 678-9012</td>
+            <td>Miami, FL</td>
+            <td>Beauty Salon</td>
+            <td><span class="text-muted">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-center text-muted mt-3 small">
+      Sample data for illustration. Real leads contain verified contact info and website data.
+    </p>
+  </div>
+</section>
+
+<!-- Industries -->
+<section class="py-5 bg-white">
+  <div class="container py-4">
+    <h2 class="text-center fw-bold mb-2">Industries We Target</h2>
+    <p class="text-center text-muted mb-4">30+ high-approval MCA categories</p>
+    <div class="row text-center g-3">
+      {% set industries = [
+        ("utensils","Restaurants &amp; Bars"),("car","Auto Repair"),("tools","Contractors"),
+        ("tooth","Dental &amp; Medical"),("scissors","Salons &amp; Spas"),("truck","Trucking"),
+        ("dumbbell","Gyms &amp; Fitness"),("shopping-bag","Retail Stores"),("house","Hotels &amp; Lodging")
+      ] %}
+      {% for icon, name in industries %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 bg-light h-100 p-3">
+          <i class="fas fa-{{ icon }} fa-2x text-primary mb-2"></i>
+          <div class="small fw-semibold">{{ name }}</div>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card border-0 bg-light h-100 p-3">
+          <i class="fas fa-ellipsis-h fa-2x text-primary mb-2"></i>
+          <div class="small fw-semibold">+ 20 more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing preview -->
+<section class="py-5 bg-light">
+  <div class="container py-4">
+    <h2 class="text-center fw-bold mb-2">Simple, Transparent Pricing</h2>
+    <p class="text-center text-muted mb-5">No contracts. Cancel any time.</p>
+    <div class="row justify-content-center g-4">
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4 text-center">
+            <h5 class="fw-bold">Starter</h5>
+            <div class="display-5 fw-bold text-primary my-3">$97<span class="fs-6 fw-normal text-muted">/mo</span></div>
+            <ul class="list-unstyled text-start text-muted mb-4">
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>50 Tier A leads/week</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Delivered every Monday</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>CRM-ready CSV format</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Dashboard access</li>
+            </ul>
+            <a href="/checkout/starter" class="btn btn-primary w-100">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-primary border-2 shadow h-100">
+          <div class="card-header bg-primary text-white text-center py-2 fw-bold">
+            ⭐ Most Popular
+          </div>
+          <div class="card-body p-4 text-center">
+            <h5 class="fw-bold">Pro</h5>
+            <div class="display-5 fw-bold text-primary my-3">$197<span class="fs-6 fw-normal text-muted">/mo</span></div>
+            <ul class="list-unstyled text-start text-muted mb-4">
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>200 leads/week</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>All tiers (A, B &amp; C)</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Delivered every Monday</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Dashboard + download history</li>
+            </ul>
+            <a href="/checkout/pro" class="btn btn-primary w-100">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4 text-center">
+            <h5 class="fw-bold">Agency</h5>
+            <div class="display-5 fw-bold text-primary my-3">$397<span class="fs-6 fw-normal text-muted">/mo</span></div>
+            <ul class="list-unstyled text-start text-muted mb-4">
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>500 leads/week</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>All tiers + priority</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Delivered every Monday</li>
+              <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Full dashboard access</li>
+            </ul>
+            <a href="/checkout/agency" class="btn btn-primary w-100">Get Started</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-5 bg-white">
+  <div class="container py-4" style="max-width:720px">
+    <h2 class="text-center fw-bold mb-5">Frequently Asked Questions</h2>
+    <div class="accordion" id="faq">
+
+      <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+            Where does the lead data come from?
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-muted">
+            We scrape publicly available business information from Yellow Pages, Yelp, and
+            Reddit's small-business communities. All data is legally accessible public information.
+            Business owners who post about needing funding are identified and prioritized.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+            When do my leads arrive?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-muted">
+            Leads are delivered every Monday morning to your email as a CSV attachment. You
+            can also download current and past batches any time from your dashboard.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+            What CRMs does the CSV import into?
+          </button>
+        </h2>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-muted">
+            Our CSV format works with Salesforce, HubSpot, Zoho, Pipedrive, Monday.com, Excel,
+            Google Sheets, and virtually any CRM or dialer that accepts CSV imports.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+            Can I cancel any time?
+          </button>
+        </h2>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body text-muted">
+            Yes — cancel any time directly from Stripe's customer portal (link in your billing
+            email) or by replying to any of our emails. No questions asked.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-5 bg-primary text-white text-center">
+  <div class="container py-4">
+    <h2 class="fw-bold mb-3">Ready to Fill Your Pipeline?</h2>
+    <p class="lead opacity-75 mb-4">Join MCA brokers getting fresh leads every week.</p>
+    <a href="/checkout/starter" class="btn btn-light btn-lg px-5 py-3 fw-bold">
+      Start for $97/month →
+    </a>
+    <p class="mt-3 opacity-75 small">Cancel anytime. Your first leads arrive next Monday.</p>
+  </div>
+</section>
+
+{% endblock %}

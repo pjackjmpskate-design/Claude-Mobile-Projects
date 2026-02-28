@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ business_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+    <div>
+      <h2 class="fw-bold mb-1">Your Lead Dashboard</h2>
+      <p class="text-muted mb-0">
+        Plan: <span class="badge bg-primary text-capitalize">{{ current_user.plan }}</span>
+        &nbsp;·&nbsp;
+        Status: <span class="badge {{ 'bg-success' if current_user.status == 'active' else 'bg-danger' }}">{{ current_user.status }}</span>
+        &nbsp;·&nbsp;
+        Up to <strong>{{ weekly_limit }}</strong> leads/week
+      </p>
+    </div>
+    <a href="/pricing" class="btn btn-outline-primary btn-sm">Upgrade Plan</a>
+  </div>
+
+  <!-- Batches table -->
+  {% if batches %}
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-bold py-3">
+        <i class="fas fa-history text-primary me-2"></i>Lead Batches
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Date</th>
+              <th class="text-danger">Tier A</th>
+              <th class="text-warning">Tier B</th>
+              <th>Tier C</th>
+              <th>Total</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for batch in batches %}
+            <tr>
+              <td>{{ batch.created_at[:10] }}</td>
+              <td><strong class="text-danger">{{ batch.tier_a_count }}</strong></td>
+              <td><strong class="text-warning">{{ batch.tier_b_count }}</strong></td>
+              <td>{{ batch.tier_c_count }}</td>
+              <td>{{ batch.total_count }}</td>
+              <td>
+                {% if current_user.plan == 'starter' %}
+                  <a href="/download/{{ batch.run_id }}/A" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-download me-1"></i>Tier A CSV
+                  </a>
+                {% else %}
+                  <a href="/download/{{ batch.run_id }}/all" class="btn btn-sm btn-primary me-1">
+                    <i class="fas fa-download me-1"></i>All Leads
+                  </a>
+                  <a href="/download/{{ batch.run_id }}/A" class="btn btn-sm btn-outline-danger">
+                    Tier A
+                  </a>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  {% else %}
+    <!-- Empty state -->
+    <div class="card border-0 shadow-sm text-center py-5">
+      <div class="card-body">
+        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+        <h5 class="fw-bold">No leads yet</h5>
+        <p class="text-muted">
+          Your first batch of leads will be delivered <strong>next Monday at 8 AM</strong>.
+          You'll also receive an email with your CSV attached.
+        </p>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Tips -->
+  <div class="card border-0 bg-light mt-4">
+    <div class="card-body p-4">
+      <h6 class="fw-bold mb-3"><i class="fas fa-lightbulb text-warning me-2"></i>Pro Tips</h6>
+      <ul class="mb-0 text-muted">
+        <li class="mb-2">Call <strong>Tier A leads first</strong> — they've actively expressed interest in funding.</li>
+        <li class="mb-2">Import CSVs into your dialer or CRM within 24 hours for best contact rates.</li>
+        <li class="mb-2">Tier B leads are great for SMS follow-up campaigns.</li>
+        <li>Check back every Monday morning for fresh leads.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -24,6 +24,9 @@ env/
 # Output (scraped leads — keep out of git)
 leads/
 
+# LeadFlow Pro database (user data — never commit)
+data/
+
 # Logs
 *.log
 

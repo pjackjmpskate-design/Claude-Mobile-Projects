@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Admin — {{ business_name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4 px-4">
+  <h2 class="fw-bold mb-1"><i class="fas fa-cog text-primary me-2"></i>Admin Panel</h2>
+  <p class="text-muted mb-4">Manage your {{ business_name }} subscription service</p>
+
+  <!-- Revenue cards -->
+  <div class="row g-3 mb-5">
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Monthly Revenue (est.)</div>
+              <div class="display-6 fw-bold text-success">${{ monthly_revenue }}</div>
+            </div>
+            <i class="fas fa-dollar-sign fa-2x text-success opacity-25"></i>
+          </div>
+          <!-- Progress toward $1k -->
+          <div class="mt-3">
+            <div class="d-flex justify-content-between small text-muted mb-1">
+              <span>Progress to ${{ revenue_target }}/mo goal</span>
+              <span>{{ [[(monthly_revenue / revenue_target * 100)|int, 0]|max, 100]|min }}%</span>
+            </div>
+            <div class="progress" style="height:6px">
+              <div class="progress-bar bg-success"
+                   style="width:{{ [[(monthly_revenue / revenue_target * 100)|int, 0]|max, 100]|min }}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Active Subscribers</div>
+              <div class="display-6 fw-bold text-primary">{{ subscriber_count }}</div>
+            </div>
+            <i class="fas fa-users fa-2x text-primary opacity-25"></i>
+          </div>
+          <p class="small text-muted mt-2 mb-0">
+            Need {{ [[(11 - subscriber_count), 0]|max] }} more Starter subs to reach $1,000/mo
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <div class="text-muted small">Lead Batches Run</div>
+              <div class="display-6 fw-bold text-info">{{ batches|length }}</div>
+            </div>
+            <i class="fas fa-database fa-2x text-info opacity-25"></i>
+          </div>
+          <p class="small text-muted mt-2 mb-0">Total scraper runs recorded</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div class="text-muted small mb-2">Run Scraper Now</div>
+          <p class="text-muted small">Trigger an immediate lead scrape &amp; delivery to all active subscribers.</p>
+          <form method="POST" action="/admin/run-scraper">
+            <button type="submit" class="btn btn-primary w-100"
+                    onclick="return confirm('Run the scraper now and deliver leads? This may take a few minutes.')">
+              <i class="fas fa-play me-2"></i>Run Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Subscribers table -->
+    <div class="col-xl-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-bold py-3">
+          <i class="fas fa-users text-primary me-2"></i>All Users
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle small">
+            <thead class="table-light">
+              <tr>
+                <th>Email</th><th>Plan</th><th>Status</th><th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+              <tr>
+                <td>
+                  {{ user.email }}
+                  {% if user.is_admin %}<span class="badge bg-secondary ms-1">admin</span>{% endif %}
+                </td>
+                <td>
+                  {% if user.plan != 'none' and user.plan != 'admin' %}
+                    <span class="badge bg-primary text-capitalize">{{ user.plan }}</span>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <span class="badge {{ 'bg-success' if user.status == 'active' else ('bg-danger' if user.status == 'cancelled' else 'bg-secondary') }}">
+                    {{ user.status }}
+                  </span>
+                </td>
+                <td class="text-muted">{{ user.created_at[:10] }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent batches -->
+    <div class="col-xl-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-bold py-3">
+          <i class="fas fa-history text-primary me-2"></i>Recent Lead Batches
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle small">
+            <thead class="table-light">
+              <tr><th>Run ID</th><th>A</th><th>B</th><th>C</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+              {% for batch in batches %}
+              <tr>
+                <td class="text-muted">{{ batch.run_id }}</td>
+                <td class="text-danger fw-bold">{{ batch.tier_a_count }}</td>
+                <td class="text-warning fw-bold">{{ batch.tier_b_count }}</td>
+                <td>{{ batch.tier_c_count }}</td>
+                <td><strong>{{ batch.total_count }}</strong></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center text-muted py-4">No batches yet — click "Run Now" above.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Marketing tips -->
+  <div class="card border-0 bg-light mt-4">
+    <div class="card-body p-4">
+      <h6 class="fw-bold mb-3"><i class="fas fa-bullhorn text-primary me-2"></i>Where to Get Your First Subscribers</h6>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <strong>Reddit Communities</strong>
+          <ul class="text-muted small mt-1 mb-0">
+            <li>r/MerchantCashAdvance</li>
+            <li>r/smallbusiness (comment helpfully)</li>
+            <li>r/entrepreneur</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <strong>Facebook Groups</strong>
+          <ul class="text-muted small mt-1 mb-0">
+            <li>"MCA Brokers" groups</li>
+            <li>Business lending communities</li>
+            <li>Small business owner groups</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <strong>Direct Outreach</strong>
+          <ul class="text-muted small mt-1 mb-0">
+            <li>LinkedIn: search "MCA broker"</li>
+            <li>Business lending Facebook ads</li>
+            <li>Share in broker WhatsApp groups</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

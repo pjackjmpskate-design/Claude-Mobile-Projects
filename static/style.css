@@ -1,0 +1,152 @@
+/* ── LeadFlow Pro — Custom Styles ─────────────────────────────────────────── */
+
+/* Base */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  background: #f8fafc;
+}
+
+/* Hero section */
+.hero-section {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 40%, #f8fafc 100%);
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-section h1 {
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+/* Stats bar */
+.stats-bar {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+}
+
+/* Step circles */
+.step-circle {
+  width: 64px;
+  height: 64px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: -0.3px;
+}
+
+/* Cards */
+.card {
+  border-radius: 12px;
+}
+
+.card.border-primary {
+  border-color: #2563eb !important;
+}
+
+/* Pricing card highlight */
+.card .card-header.bg-primary {
+  border-radius: 10px 10px 0 0;
+}
+
+/* Table */
+.table th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Accordion */
+.accordion-button:not(.collapsed) {
+  color: #2563eb;
+  background-color: #eff6ff;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.btn-outline-primary {
+  border-color: #2563eb;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Badge */
+.badge {
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* Footer */
+.footer {
+  background: #0f172a !important;
+}
+
+/* Progress bar */
+.progress {
+  border-radius: 99px;
+  background: #e2e8f0;
+}
+
+.progress-bar {
+  border-radius: 99px;
+}
+
+/* Form controls */
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Responsive hero font */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  .display-4 {
+    font-size: 2rem;
+  }
+  .step-circle {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+}

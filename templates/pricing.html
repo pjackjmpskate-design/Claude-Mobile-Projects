@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Pricing — {{ business_name }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container py-4">
+    <h1 class="text-center fw-bold mb-2">Simple, Transparent Pricing</h1>
+    <p class="text-center text-muted mb-5 lead">
+      No contracts. No hidden fees. Cancel any time.
+    </p>
+
+    <div class="row justify-content-center g-4 mb-5">
+
+      <!-- Starter -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h4 class="fw-bold">Starter</h4>
+            <p class="text-muted small">For individual brokers just getting started</p>
+            <div class="display-4 fw-bold text-primary mt-3 mb-1">$97</div>
+            <div class="text-muted mb-4">per month</div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>50</strong> Tier A leads per week</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Hot leads only (explicit funding intent)</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Delivered every Monday by email</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>CRM-ready CSV format</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Dashboard + download access</li>
+              <li class="mb-3 text-muted"><i class="fas fa-times-circle me-2"></i>Tier B &amp; C leads</li>
+            </ul>
+            <a href="/checkout/starter" class="btn btn-outline-primary w-100 py-2">
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro (highlighted) -->
+      <div class="col-md-4">
+        <div class="card border-primary border-2 shadow h-100">
+          <div class="card-header bg-primary text-white text-center py-2 fw-bold fs-6">
+            ⭐ Most Popular
+          </div>
+          <div class="card-body p-4">
+            <h4 class="fw-bold">Pro</h4>
+            <p class="text-muted small">For serious brokers closing deals consistently</p>
+            <div class="display-4 fw-bold text-primary mt-3 mb-1">$197</div>
+            <div class="text-muted mb-4">per month</div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>200</strong> leads per week</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>All tiers: A, B &amp; C</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Delivered every Monday by email</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>CRM-ready CSV format</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Dashboard + download history</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Phone, email &amp; website data</li>
+            </ul>
+            <a href="/checkout/pro" class="btn btn-primary w-100 py-2">
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agency -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body p-4">
+            <h4 class="fw-bold">Agency</h4>
+            <p class="text-muted small">For agencies and high-volume funding shops</p>
+            <div class="display-4 fw-bold text-primary mt-3 mb-1">$397</div>
+            <div class="text-muted mb-4">per month</div>
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>500</strong> leads per week</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>All tiers: A, B &amp; C</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Delivered every Monday by email</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>CRM-ready CSV format</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Full dashboard access</li>
+              <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Priority processing</li>
+            </ul>
+            <a href="/checkout/agency" class="btn btn-outline-primary w-100 py-2">
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Revenue math callout -->
+    <div class="card bg-light border-0 shadow-sm mx-auto" style="max-width:600px">
+      <div class="card-body p-4 text-center">
+        <h5 class="fw-bold mb-3"><i class="fas fa-calculator text-primary me-2"></i>The Math That Makes This Easy</h5>
+        <p class="text-muted mb-3">
+          MCA brokers typically fund <strong>1 in 25</strong> leads at an average commission of
+          <strong>$2,000–$5,000</strong> per deal. With 50 hot leads per week, that's roughly
+          <strong>2 funded deals/month</strong> — a 20–50× return on your subscription.
+        </p>
+        <a href="/checkout/starter" class="btn btn-primary px-4">Start Your Trial</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
