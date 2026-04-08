@@ -8,3 +8,5 @@ colorlog==6.8.2
 tenacity==8.2.3
 pandas==2.2.1
 tqdm==4.66.2
+claude-agent-sdk
+anyio
